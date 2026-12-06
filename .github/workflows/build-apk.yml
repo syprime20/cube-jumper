@@ -26,6 +26,12 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Generate icon and splash
+        run: |
+          mkdir -p assets
+          mv -f icon-*.png splash*.png assets/ 2>/dev/null || true
+          npx @capacitor/assets generate --android --iconBackgroundColor '#141040' --iconBackgroundColorDark '#141040' --splashBackgroundColor '#141040' --splashBackgroundColorDark '#141040'
+
       - name: Lock portrait orientation
         run: sed -i 's/<activity/<activity android:screenOrientation="portrait"/' android/app/src/main/AndroidManifest.xml
 
